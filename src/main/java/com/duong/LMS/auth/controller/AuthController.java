@@ -49,7 +49,7 @@ public class AuthController {
                 .account(accountResponse)
                 .build();
 
-        ResponseCookie cookie = ResponseCookie.from("auth_token", tokenValue)
+        ResponseCookie cookie = ResponseCookie.from("token", tokenValue)
                 .httpOnly(true)
                 .secure(false)
                 .path("/")
@@ -64,7 +64,7 @@ public class AuthController {
 
     @PostMapping("/logout")
     public ResponseEntity<?> logout(HttpServletResponse response) {
-        ResponseCookie cookie = ResponseCookie.from("auth_token", "")
+        ResponseCookie cookie = ResponseCookie.from("token", "")
                 .httpOnly(true)
                 .secure(false)
                 .path("/")
